@@ -1,0 +1,31 @@
+name: FlashBoard Analytics Checks
+description: Validate dashboard dependencies, review metric impact and run viewer-scoped business assertions.
+author: NexusFox88
+branding:
+  icon: bar-chart-2
+  color: blue
+inputs:
+  mode:
+    description: "validate (offline), plan (read-only), test (private viewers), or refund (synthetic lesson)"
+    default: validate
+  project:
+    description: "Relative path to the analytics project under the checkout"
+    default: analytics
+  environment:
+    description: "Name of the saved environment for plan mode"
+    default: test
+  candidate:
+    description: "For the synthetic refund lesson only, use net or pending"
+    default: net
+outputs:
+  passed:
+    description: Count of successful checks
+  failed:
+    description: Count of failed or inconclusive checks
+  affected:
+    description: Number of downstream assets in plan mode
+  junit:
+    description: Absolute path to the JUnit XML on this runner
+runs:
+  using: node24
+  main: action.mjs
